@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- The app is a verbatim mirror of the original 99Food static build: page HTML in src/mirror is served by route server handlers, bundles/images live in public/, and /api/* is proxied to the original Vercel backend (PIX provider code is not available here).
