@@ -42,7 +42,7 @@ export async function proxyApi(request: Request): Promise<Response> {
     const res = await fetch(ORIGIN + url.pathname + url.search, {
       method: request.method,
       headers,
-      body: ["GET", "HEAD"].includes(request.method) ? undefined : await request.text(),
+      body: ["GET", "HEAD"].includes(request.method) ? null : await request.text(),
     });
     return new Response(await res.text(), {
       status: res.status,
