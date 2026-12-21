@@ -317,11 +317,33 @@ function Tt() {
     .padStart(2, "0"),
     st = ((je || 0) % 60).toString().padStart(2, "0"),
     Ie = async () => {
+      if (!T) return;
+      let copied = false;
       try {
-        (await navigator.clipboard.writeText(T),
-          Ce(!0),
-          setTimeout(() => Ce(!1), 2e3));
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(T);
+          copied = true;
+        }
       } catch { }
+      if (!copied) {
+        try {
+          const field = document.createElement("textarea");
+          field.value = T;
+          field.setAttribute("readonly", "");
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.appendChild(field);
+          field.select();
+          copied = document.execCommand("copy");
+          field.remove();
+        } catch { }
+      }
+      if (copied) {
+        Ce(true);
+        setTimeout(() => Ce(false), 2500);
+      } else {
+        window.prompt("Copie manualmente o código Pix:", T);
+      }
     },
     at = async () => {
       if ((b(""), x.trim().length < 3))
@@ -1481,7 +1503,7 @@ function Tt() {
             "fixed inset-0 z-[80] flex items-end bg-black/50 sm:items-center",
           children: e.jsxs("div", {
             className:
-              "mx-auto flex max-h-[95vh] w-full max-w-md animate-fade-in flex-col overflow-y-auto rounded-t-3xl bg-background p-6 sm:rounded-3xl",
+              "mx-auto flex max-h-[min(92dvh,760px)] w-full max-w-md animate-fade-in flex-col overflow-y-auto overscroll-contain rounded-t-3xl bg-background p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-6",
             children: [
               e.jsx("button", {
                 onClick: () => $(!1),
@@ -1490,8 +1512,15 @@ function Tt() {
                   "self-start rounded-full p-1 text-foreground/70 hover:bg-accent",
                 children: e.jsx(vt, { className: "h-6 w-6" }),
               }),
+              e.jsx("div", {
+                className: "mb-4 w-full text-center",
+                children: e.jsx("h2", {
+                  className: "text-xl font-extrabold tracking-tight",
+                  children: "Finalize seu pagamento",
+                }),
+              }),
               e.jsxs("div", {
-                className: "mt-2 flex flex-col items-center text-center",
+                className: "mt-1 flex flex-col items-center text-center",
                 children: [
                   e.jsxs("div", {
                     className: "relative",
@@ -1509,13 +1538,13 @@ function Tt() {
                         }),
                       e.jsx("div", {
                         className:
-                          "flex h-40 w-40 items-center justify-center rounded-3xl bg-muted",
+                          "flex h-56 w-56 max-w-[min(64vw,14rem)] items-center justify-center rounded-3xl border border-border bg-white p-3 shadow-sm",
                         children: De
                           ? e.jsx("img", {
                             src: De,
                             alt: "QR Code Pix",
                             className:
-                              "h-full w-full rounded-3xl object-contain p-1",
+                              "h-full w-full rounded-xl object-contain",
                           })
                           : e.jsx("img", {
                             src: ie,
@@ -1556,16 +1585,16 @@ function Tt() {
                     children: "Código Pix",
                   }),
                   e.jsx("p", {
-                    className: "mt-2 text-sm text-muted-foreground",
+                    className: "mt-2 text-sm leading-relaxed text-muted-foreground",
                     children:
-                      "Copie o código abaixo e utilize o Pix Copia e Cola no aplicativo que você vai fazer o pagamento:",
+                      "Abra o aplicativo do seu banco, escolha Pix e use o QR Code ou copie o código abaixo para pagar.",
                   }),
                   e.jsxs("div", {
                     className:
                       "mt-3 flex items-center gap-2 rounded-xl bg-background px-3 py-3",
                     children: [
                       e.jsx("span", {
-                        className: "flex-1 truncate text-sm font-medium",
+                        className: "max-h-24 min-w-0 flex-1 select-all overflow-y-auto break-all text-left font-mono text-xs leading-relaxed text-foreground",
                         children: T,
                       }),
                       e.jsx("button", {
@@ -1611,7 +1640,7 @@ function Tt() {
                     onClick: Ie,
                     className:
                       "w-full rounded-2xl bg-primary py-4 text-base font-extrabold text-secondary active:scale-[0.99] transition-transform",
-                    children: ye ? "Código copiado!" : "Copiar código",
+                    children: ye ? "Código Pix copiado!" : "Copiar código Pix",
                   })
                   : e.jsx("button", {
                     disabled: !0,
