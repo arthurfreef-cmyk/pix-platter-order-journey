@@ -228,7 +228,8 @@ function Tt() {
     }, 0),
     p = n.reduce((t, s) => t + s.qty, 0),
     [M, Ze] = a.useState(!1),
-    chargedCents = M ? Math.floor((subtotalCents * 9 + 5) / 10) : subtotalCents,
+    couponOn = M && subtotalCents > 3000,
+    chargedCents = couponOn ? subtotalCents - 2000 : subtotalCents,
     C = (subtotalCents - chargedCents) / 100,
     l = chargedCents / 100,
     Ue = () => {
@@ -290,6 +291,14 @@ function Tt() {
     }, 1e3);
     return () => clearInterval(t);
   }, [U]),
+    a.useEffect(() => {
+      // Prevent mobile browsers from zooming into checkout fields; restore on leaving checkout.
+      const meta = document.querySelector('meta[name="viewport"]');
+      if (!meta) return;
+      const previous = meta.getAttribute("content");
+      meta.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1");
+      return () => { if (previous) meta.setAttribute("content", previous); };
+    }, []),
     a.useEffect(() => {
       if (!P || !pixExpiresAt) {
         Ne(null);
@@ -389,7 +398,7 @@ function Tt() {
               ...(V.trim() ? { complement: V.trim() } : {}),
             } },
             cart: n.map((item) => ({ id: String(item.id), qty: Number(item.qty) })),
-            couponApplied: M,
+            couponApplied: couponOn,
             items: saleItems,
             // --- Tracking data ---
             ...((window.__tracking?.get?.()) || {}),
@@ -481,7 +490,11 @@ function Tt() {
   return (
     a.useEffect(() => {
       if (!P || !i || q === "approved" || q === "expired" || (Q === "pagsense" && (!gatewayId || !paymentProof))) return;
+      // Avoid piling up status checks when the payment service answers slowly.
+      let checking = !1;
       const t = setInterval(async () => {
+        if (checking) return;
+        checking = !0;
         try {
           const response = await fetch("/api/status", {
             method: "POST",
@@ -586,7 +599,7 @@ function Tt() {
               se("expired");
               re("Este Pix não está mais disponível. Gere um novo pedido.");
             }
-        } catch { }
+        } catch { } finally { checking = !1; }
       }, 4e3);
       return () => clearInterval(t);
     }, [P, i, gatewayId, paymentProof, q, Q, T, B, l, L, p, O, x, A, n]),
@@ -784,8 +797,8 @@ function Tt() {
                   children: "Economize hoje",
                 }),
                 e.jsxs("button", {
-                  onClick: () => Ze((t) => !t),
-                  className: `mt-3 flex w-full items-center gap-3 rounded-xl border-2 px-3 py-3 text-left transition-colors ${M ? "border-[var(--success)] bg-[oklch(0.95_0.08_145)]" : "border-dashed border-border bg-background hover:bg-accent"}`,
+                  onClick: () => (subtotalCents > 3000 || M) && Ze((t) => !t),
+                  className: `mt-3 flex w-full items-center gap-3 rounded-xl border-2 px-3 py-3 text-left transition-colors ${couponOn ? "border-[var(--success)] bg-[oklch(0.95_0.08_145)]" : "border-dashed border-border bg-background hover:bg-accent"}`,
                   children: [
                     e.jsx("span", {
                       className:
@@ -797,7 +810,7 @@ function Tt() {
                       children: [
                         e.jsx("span", {
                           className: "block text-sm font-extrabold",
-                          children: "10% OFF no pedido",
+                          children: "R$ 20 OFF no pedido",
                         }),
                         e.jsxs("span", {
                           className: "block text-xs text-muted-foreground",
@@ -812,7 +825,7 @@ function Tt() {
                         }),
                       ],
                     }),
-                    M
+                    couponOn
                       ? e.jsx("span", {
                         className:
                           "flex h-6 w-6 items-center justify-center rounded-full bg-[var(--success)] text-background",
@@ -825,7 +838,7 @@ function Tt() {
                       }),
                   ],
                 }),
-                M &&
+                couponOn &&
                 I > 0 &&
                 e.jsxs("p", {
                   className:

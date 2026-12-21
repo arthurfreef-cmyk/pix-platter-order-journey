@@ -37,6 +37,10 @@ const ORIGIN = "https://99food-sigma.vercel.app";
 /** Forwards checkout API calls (PIX, status, Meta events) to the original backend. */
 export async function proxyApi(request: Request): Promise<Response> {
   const url = new URL(request.url);
+  if (["/api/cupom", "/api/criar-pix"].includes(url.pathname) || (url.pathname === "/api/status" && request.method === "POST" && (await request.clone().text()).includes('"fruitfy"'))) {
+    const { fruitfyApi } = await import("./fruitfy.server");
+    return fruitfyApi(request);
+  }
   const headers = new Headers();
   const ct = request.headers.get("content-type");
   if (ct) headers.set("content-type", ct);
