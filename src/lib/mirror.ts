@@ -42,7 +42,7 @@ export function htmlResponse(pathname: string): Response {
   trackedHtml = trackedHtml.replace(/width=device-width, initial-scale=1/g, "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no");
   const checkoutStyles = '<style>html{touch-action:manipulation}input,textarea,select{font-size:16px!important}dialog::backdrop{background:rgba(0,0,0,.6)}dialog{max-width:calc(100vw - 32px)}</style>';
   // UTMify Pixel + UTM capture script: normalize to one copy on every mirrored page.
-  const withoutDuplicateUtmScript = trackedHtml.replace(/<script\\b(?=[^>]*src=["\'][^"\']*\\/scripts\\/utms\\/latest\\.js[^"\']*["\'])[^>]*><\\/script>/gi, "");
+  const withoutDuplicateUtmScript = trackedHtml.replace(/<script\b(?=[^>]*src=["'][^"']*\/scripts\/utms\/latest\.js[^"']*["'])[^>]*><\/script>/gi, "");
   const utmify = '<script>window.pixelId="6b28875bb33607aea0d20381";</script><script src="https://cdn.utmify.com.br/scripts/pixel/pixel.js" async defer></script><script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>';
   const brandedHtml = withoutDuplicateUtmScript.replace("</head>", '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2"><link rel="shortcut icon" href="/favicon.svg?v=2">' + checkoutStyles + utmify + '</head>');
   return new Response(brandedHtml, {
