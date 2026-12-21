@@ -1,3 +1,4 @@
+import { couponState, openCoupons } from "./checkout-coupons.js";
 import {
   u as ot,
   d as ne,
@@ -9,19 +10,19 @@ import {
   g as le,
   j as e,
   L as mt,
-} from "./index-eGRaZPnl.js";
-import { A as xt } from "./app-shell-BRMoH_iH.js";
-import { u as ut, c as Le, f as j } from "./cart-store-ZGc_HXUj.js";
-import { o as ft, C as ze } from "./orders-store-dsGp_RKg.js";
-import { u as pt, g as ht } from "./location-store-BT1AKBut.js";
-import { A as gt } from "./arrow-left-CAlNvzFJ.js";
-import { M as ce } from "./map-pin-DDgBbeh6.js";
-import { C as Me } from "./chevron-right-6zMJ1tSA.js";
-import { c as de } from "./search-CdlW-fxW.js";
-import { C as bt } from "./chevron-down-CdFT0Heb.js";
-import { T as At } from "./ticket-Cq2GevZq.js";
-import { C as c } from "./check-DGL1m40u.js";
-import { X as vt } from "./x-C74DebUc.js";
+} from "./index-BrTA6lMW-checkout-v2.js";
+import { A as xt } from "./app-shell-DBtJhBX1.js";
+import { u as ut, c as Le, f as j } from "./cart-store-B6fldx0U.js";
+import { o as ft, C as ze } from "./orders-store-CpYlEnbP.js";
+import { u as pt, g as ht } from "./location-store-cRXIB2tC.js";
+import { A as gt } from "./arrow-left-B8EKddT6.js";
+import { M as ce } from "./map-pin-DO7Jg_zd.js";
+import { C as Me } from "./chevron-right-eT0XlBIg.js";
+import { c as de } from "./search-C3_xMB1z.js";
+import { C as bt } from "./chevron-down-DkkDkJZT.js";
+import { T as At } from "./ticket-wBmCRHBu.js";
+import { C as c } from "./check-B050ywtU.js";
+import { X as vt } from "./x-DBNtkQX6.js";
 import { pixQrDataUrl } from "./pix-qr.js";
 
 function validCpf(value) {
@@ -227,7 +228,7 @@ function Tt() {
       return r?.oldPrice ? t + (r.oldPrice - r.price) * s.qty : t;
     }, 0),
     p = n.reduce((t, s) => t + s.qty, 0),
-    [M, Ze] = a.useState(!1),
+    [M, Ze] = [a.useSyncExternalStore(couponState.subscribe, couponState.get, couponState.get), couponState.set],
     couponOn = M && subtotalCents > 3000,
     chargedCents = couponOn ? subtotalCents - 2000 : subtotalCents,
     C = (subtotalCents - chargedCents) / 100,
@@ -296,7 +297,7 @@ function Tt() {
       const meta = document.querySelector('meta[name="viewport"]');
       if (!meta) return;
       const previous = meta.getAttribute("content");
-      meta.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1");
+      meta.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no");
       return () => { if (previous) meta.setAttribute("content", previous); };
     }, []),
     a.useEffect(() => {
@@ -333,7 +334,15 @@ function Tt() {
         return b("Informe um CPF válido para o pagamento.");
       if (J.length !== 8 || h !== "ok" || !d.trim() || !f.trim() || !m.trim() || !(deliveryCity || D?.city) || !/^[A-Za-z]{2}$/.test(deliveryState || D?.state || ""))
         return b("Complete o endereço de entrega com CEP válido.");
-      const amountInCents = chargedCents;
+      let amountInCents = chargedCents;
+      try {
+        const response = await fetch("/api/cupom", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ cart: n.map(item => ({ id: String(item.id), qty: Number(item.qty) })), couponApplied: couponOn }) });
+        const quote = await response.json();
+        if (!response.ok || !quote.ok) return b(quote.error || "Não foi possível conferir o pedido.");
+        if (quote.amount !== chargedCents) return b("Atualize a sacola para conferir o preço dos produtos.");
+        amountInCents = quote.amount;
+      } catch { return b("Não foi possível conferir o pedido. Tente novamente."); }
       const saleItems = paymentItems(n, amountInCents);
       if (!saleItems.length)
         return b("Não foi possível calcular os itens do pedido. Confira a sacola.");
@@ -386,6 +395,7 @@ function Tt() {
           }
         })({
           data: {
+            ...((window.__tracking?.get?.()) || {}),
             amount: amountInCents,
             description: orderDescription,
             reference: t,
@@ -401,7 +411,6 @@ function Tt() {
             couponApplied: couponOn,
             items: saleItems,
             // --- Tracking data ---
-            ...((window.__tracking?.get?.()) || {}),
             source_url: window.location.href,
           },
         });
@@ -797,7 +806,7 @@ function Tt() {
                   children: "Economize hoje",
                 }),
                 e.jsxs("button", {
-                  onClick: () => (subtotalCents > 3000 || M) && Ze((t) => !t),
+                  onClick: () => openCoupons(n),
                   className: `mt-3 flex w-full items-center gap-3 rounded-xl border-2 px-3 py-3 text-left transition-colors ${couponOn ? "border-[var(--success)] bg-[oklch(0.95_0.08_145)]" : "border-dashed border-border bg-background hover:bg-accent"}`,
                   children: [
                     e.jsx("span", {
@@ -992,6 +1001,7 @@ function Tt() {
                               );
                             },
                             placeholder: "00000-000",
+                        "aria-label": "CEP",
                             className: `w-full rounded-xl border bg-background px-3 py-3 pr-10 text-sm outline-none focus:border-primary ${h === "fail" ? "border-destructive" : "border-border"}`,
                           }),
                           e.jsxs("span", {
@@ -1038,6 +1048,7 @@ function Tt() {
                         maxLength: 120,
                         onChange: (t) => ue(t.target.value),
                         placeholder: "Nome da rua",
+                        "aria-label": "Rua",
                         className:
                           "mt-1 w-full rounded-xl border border-border bg-background px-3 py-3 text-sm outline-none focus:border-primary",
                       }),
@@ -1059,6 +1070,7 @@ function Tt() {
                             value: f,
                             onChange: (t) => Re(t.target.value),
                             placeholder: "123",
+                        "aria-label": "Número",
                             className:
                               "mt-1 w-full rounded-xl border border-border bg-background px-3 py-3 text-sm outline-none focus:border-primary",
                           }),
@@ -1076,6 +1088,7 @@ function Tt() {
                             maxLength: 80,
                             onChange: (t) => fe(t.target.value),
                             placeholder: "Bairro",
+                        "aria-label": "Bairro",
                             className:
                               "mt-1 w-full rounded-xl border border-border bg-background px-3 py-3 text-sm outline-none focus:border-primary",
                           }),
@@ -1095,6 +1108,7 @@ function Tt() {
                         maxLength: 80,
                         onChange: (t) => Oe(t.target.value),
                         placeholder: "Apto, bloco, referência",
+                        "aria-label": "Complemento",
                         className:
                           "mt-1 w-full rounded-xl border border-border bg-background px-3 py-3 text-sm outline-none focus:border-primary",
                       }),
@@ -1343,6 +1357,7 @@ function Tt() {
                         value: x,
                         onChange: (t) => $e(t.target.value),
                         placeholder: "Nome de quem vai receber",
+                        "aria-label": "Nome",
                         className:
                           "mt-1 w-full rounded-xl border border-border bg-background px-3 py-3 text-sm outline-none focus:border-primary",
                       }),
@@ -1362,6 +1377,7 @@ function Tt() {
                             value: k,
                             onChange: (t) => Ke(_e(t.target.value)),
                             placeholder: "(11) 99999-9999",
+                        "aria-label": "Telefone / WhatsApp",
                             inputMode: "tel",
                             maxLength: 16,
                             className: `w-full rounded-xl border bg-background px-3 py-3 pr-10 text-sm outline-none focus:border-primary ${ke && !te ? "border-destructive" : "border-border"}`,
@@ -1399,6 +1415,7 @@ function Tt() {
                         value: email,
                         onChange: (t) => setEmail(t.target.value),
                         placeholder: "seu@email.com",
+                        "aria-label": "E-mail",
                         className: "mt-1 w-full rounded-xl border border-border bg-background px-3 py-3 text-sm outline-none focus:border-primary",
                       }),
                     ],
@@ -1416,6 +1433,7 @@ function Tt() {
                         value: cpf,
                         onChange: (t) => setCpf(formatCpf(t.target.value)),
                         placeholder: "000.000.000-00",
+                        "aria-label": "CPF",
                         className: "mt-1 w-full rounded-xl border border-border bg-background px-3 py-3 text-sm outline-none focus:border-primary",
                       }),
                     ],

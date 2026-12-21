@@ -7,3 +7,7 @@
 - [x] Trocar só o valor do cupom existente de 10% para R$ 20 (pedidos acima de R$ 30).
 - [x] Tirar o zoom ao tocar nos campos do checkout.
 - [x] Corrigir o aviso de CPF ao gerar o PIX mesmo com o CPF informado.
+
+- [ ] Corrigir todos os caminhos do cupom e testar aplicação/remoção.
+- [ ] Conferir valor do PIX com cupom no funil completo.
+- [ ] Evitar zoom automático em todo o funil e atualizar arquivos antigos em cache.

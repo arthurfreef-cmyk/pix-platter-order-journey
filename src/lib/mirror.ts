@@ -23,10 +23,27 @@ export function htmlResponse(pathname: string): Response {
   if (!html) return new Response("Página não encontrada", { status: 404 });
   // Keep the Meta Pixel consistent across every mirrored route without editing
   // dozens of duplicated static HTML snapshots.
-  const trackedHtml = html.replaceAll("1799421041386475", "29751386831181330");
+  const assetNames = ["index-eGRaZPnl", "index-BrTA6lMW", "finalizar-Dj4xbdak", "finalizar-Bx89AX96", "sacola-BT06HchL", "home-refined-video-20260928"];
+  let trackedHtml = html.replaceAll("1799421041386475", "29751386831181330");
+  // Direct checkout entries must use the same client graph as catalog navigation.
+  const checkoutGraph: Record<string, string> = {
+    "index-BrTA6lMW": "index-eGRaZPnl", "finalizar-Bx89AX96": "finalizar-Dj4xbdak",
+    "app-shell-DBtJhBX1": "app-shell-BRMoH_iH", "cart-store-B6fldx0U": "cart-store-ZGc_HXUj",
+    "orders-store-CpYlEnbP": "orders-store-dsGp_RKg", "location-store-cRXIB2tC": "location-store-BT1AKBut",
+    "arrow-left-B8EKddT6": "arrow-left-CAlNvzFJ", "map-pin-DO7Jg_zd": "map-pin-DDgBbeh6",
+    "chevron-right-eT0XlBIg": "chevron-right-6zMJ1tSA", "search-C3_xMB1z": "search-CdlW-fxW",
+    "chevron-down-DkkDkJZT": "chevron-down-CdFT0Heb", "ticket-wBmCRHBu": "ticket-Cq2GevZq",
+    "check-B050ywtU": "check-DGL1m40u", "x-DBNtkQX6": "x-C74DebUc",
+  };
+  for (const [oldName, newName] of Object.entries(checkoutGraph)) trackedHtml = trackedHtml.replaceAll(`${oldName}.js`, `${newName}.js`);
+  trackedHtml = trackedHtml.replaceAll("10% OFF no pedido", "R$ 20 OFF no pedido");
+  for (const name of assetNames) trackedHtml = trackedHtml.replaceAll(`${name}.js`, `${name}-checkout-v2.js`);
+  // Apply to every entry into the funnel, before hydration or focus in an input.
+  trackedHtml = trackedHtml.replace(/width=device-width, initial-scale=1/g, "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no");
+  const checkoutStyles = '<style>html{touch-action:manipulation}input,textarea,select{font-size:16px!important}dialog::backdrop{background:rgba(0,0,0,.6)}dialog{max-width:calc(100vw - 32px)}</style>';
   // UTMify Pixel: load the vendor script with the decoded pixel ID on every mirrored page.
   const utmify = '<script>window.pixelId="6b28875bb33607aea0d20381";</script><script src="https://cdn.utmify.com.br/scripts/pixel/pixel.js" async defer></script>';
-  const brandedHtml = trackedHtml.replace("</head>", '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2"><link rel="shortcut icon" href="/favicon.svg?v=2">' + utmify + '</head>');
+  const brandedHtml = trackedHtml.replace("</head>", '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2"><link rel="shortcut icon" href="/favicon.svg?v=2">' + checkoutStyles + utmify + '</head>');
   return new Response(brandedHtml, {
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" },
   });

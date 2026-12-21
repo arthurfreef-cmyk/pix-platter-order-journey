@@ -14,6 +14,14 @@ describe("Cupom de R$ 20", () => {
   it("vale para qualquer produto acima de R$ 30, somando a sacola", () => {
     expect(checkoutQuote({ cart: [{ id: "rb-c2", qty: 2 }], couponApplied: true }).amount).toBe(3980);
   });
+  it("confere também os produtos das lojas adicionais exibidas na página", () => {
+    expect(checkoutQuote({ cart: [{ id: "burgao-da-vila--rb-c1", qty: 1 }], couponApplied: true })).toMatchObject({ subtotal: 3990, amount: 1990, discount: 2000 });
+    expect(checkoutQuote({ cart: [{ id: "cortes-da-casa--pc-b1", qty: 1 }], couponApplied: true }).amount).toBe(1690);
+  });
+  it("remover o cupom restaura o preço integral e não acumula descontos", () => {
+    expect(checkoutQuote({ cart: [{ id: "rb-c1", qty: 1 }], couponApplied: false }).amount).toBe(3990);
+    expect(checkoutQuote({ cart: [{ id: "rb-c1", qty: 1 }], couponApplied: true, couponCode: "BEMVINDO10" }).discount).toBe(2000);
+  });
   it("ignora preços enviados pelo navegador e recusa produtos desconhecidos", () => {
     expect(checkoutQuote({ cart: [{ id: "rb-c1", qty: 2, price: 1 }], couponApplied: true }).amount).toBe(5980);
     expect(() => checkoutQuote({ cart: [{ id: "inventado", qty: 1 }] })).toThrow();
