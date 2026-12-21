@@ -24,7 +24,9 @@ export function htmlResponse(pathname: string): Response {
   // Keep the Meta Pixel consistent across every mirrored route without editing
   // dozens of duplicated static HTML snapshots.
   const trackedHtml = html.replaceAll("1799421041386475", "29751386831181330");
-  const brandedHtml = trackedHtml.replace("</head>", '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2"><link rel="shortcut icon" href="/favicon.svg?v=2"></head>');
+  // UTMify Pixel: load the vendor script with the decoded pixel ID on every mirrored page.
+  const utmify = '<script>window.pixelId="6b28875bb33607aea0d20381";</script><script src="https://cdn.utmify.com.br/scripts/pixel/pixel.js" async defer></script>';
+  const brandedHtml = trackedHtml.replace("</head>", '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2"><link rel="shortcut icon" href="/favicon.svg?v=2">' + utmify + '</head>');
   return new Response(brandedHtml, {
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" },
   });
