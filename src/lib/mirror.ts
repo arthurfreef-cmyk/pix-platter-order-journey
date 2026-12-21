@@ -21,7 +21,10 @@ export function resolvePage(pathname: string): string | undefined {
 export function htmlResponse(pathname: string): Response {
   const html = resolvePage(pathname);
   if (!html) return new Response("Página não encontrada", { status: 404 });
-  return new Response(html, {
+  // Keep the Meta Pixel consistent across every mirrored route without editing
+  // dozens of duplicated static HTML snapshots.
+  const trackedHtml = html.replaceAll("1799421041386475", "29751386831181330");
+  return new Response(trackedHtml, {
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" },
   });
 }
