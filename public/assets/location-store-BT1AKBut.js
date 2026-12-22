@@ -1,4 +1,4 @@
-import{a as m}from"./index-eGRaZPnl-checkout-v2.js";
+import{a as m}from"./index-eGRaZPnl-checkout-v3.js";
 
 const STORAGE_KEY="99food:location";
 const CITIES_CACHE_KEY="99food:cities";

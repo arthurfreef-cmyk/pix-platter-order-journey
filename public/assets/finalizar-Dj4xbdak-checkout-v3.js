@@ -1,4 +1,4 @@
-import { couponState, openCoupons } from "./checkout-coupons.js";
+import { couponState, openCoupons } from "./checkout-coupons-v3.js";
 import {
   u as ot,
   d as ne,
@@ -10,7 +10,7 @@ import {
   g as le,
   j as e,
   L as mt,
-} from "./index-eGRaZPnl-checkout-v2.js";
+} from "./index-eGRaZPnl-checkout-v3.js";
 import { A as xt } from "./app-shell-BRMoH_iH.js";
 import { u as ut, c as Le, f as j } from "./cart-store-ZGc_HXUj.js";
 import { o as ft, C as ze } from "./orders-store-dsGp_RKg.js";
@@ -230,7 +230,7 @@ function Tt() {
     p = n.reduce((t, s) => t + s.qty, 0),
     [M, Ze] = [a.useSyncExternalStore(couponState.subscribe, couponState.get, couponState.get), couponState.set],
     couponOn = M && subtotalCents > 3000,
-    chargedCents = couponOn ? subtotalCents - 2000 : subtotalCents,
+    chargedCents = couponOn ? subtotalCents - 1000 : subtotalCents,
     C = (subtotalCents - chargedCents) / 100,
     l = chargedCents / 100,
     Ue = () => {
@@ -836,7 +836,7 @@ function Tt() {
                       children: [
                         e.jsx("span", {
                           className: "block text-sm font-extrabold",
-                          children: "R$ 20 OFF no pedido",
+                          children: "R$ 10 OFF no pedido",
                         }),
                         e.jsxs("span", {
                           className: "block text-xs text-muted-foreground",

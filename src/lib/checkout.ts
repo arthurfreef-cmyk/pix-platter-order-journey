@@ -20,9 +20,9 @@ export function checkoutQuote(input: unknown) {
   }, 0);
   if (count > 500) throw new Error("Quantidade de itens inválida.");
   const coupon = data.couponCode ?? (data.couponApplied ? "BEMVINDO10" : null);
-  // The existing BEMVINDO10 card now gives a fixed R$ 20 off orders strictly above R$ 30.
+  // The existing BEMVINDO10 card now gives a fixed R$ 10 off orders strictly above R$ 30.
   if (coupon && subtotal <= 3000)
-    throw new Error("O cupom de R$ 20 exige um pedido acima de R$ 30.");
-  const amount = coupon ? subtotal - 2000 : subtotal;
+    throw new Error("O cupom de R$ 10 exige um pedido acima de R$ 30.");
+  const amount = coupon ? subtotal - 1000 : subtotal;
   return { subtotal, discount: subtotal - amount, amount, coupon };
 }
