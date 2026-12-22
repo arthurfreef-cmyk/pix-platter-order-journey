@@ -50,10 +50,11 @@ export async function fruitfyApi(request: Request): Promise<Response> {
       if (data.amount !== quote.amount) return reply({ ok: false, error: "O valor do pedido mudou. Confira o cupom e tente novamente." }, 422);
       if (!cpfValid(data.document.number)) return reply({ ok: false, error: "Informe um CPF válido." }, 422);
       const cfg = config();
-      const res = await fetch("https://api.fruitfy.io/api/pix/charge", {
+      const res = await fetch("https://api.fruitfy.io/pix/charge", {
         method: "POST", headers: cfg.headers, signal: AbortSignal.timeout(20000),
         body: JSON.stringify({ name: data.customer.name, email: data.customer.email,
           phone: data.customer.phone.length <= 11 ? `55${data.customer.phone}` : data.customer.phone, cpf: data.document.number,
+          amount: quote.amount,
           items: [{ id: cfg.product, value: quote.amount, quantity: 1 }],
         }),
       });
