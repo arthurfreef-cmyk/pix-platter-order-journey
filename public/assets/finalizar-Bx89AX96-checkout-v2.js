@@ -242,7 +242,7 @@ function Tt() {
     },
     [Ye, H] = a.useState(!1),
     [U, Y] = a.useState(!1),
-    [W, we] = a.useState(3),
+    [W, we] = a.useState(0),
     [P, $] = a.useState(!1),
     [je, Ne] = a.useState(null),
     [pixExpiresAt, setPixExpiresAt] = a.useState(null),
@@ -285,12 +285,7 @@ function Tt() {
     [R, Xe] = a.useState(!1),
     [ae, re] = a.useState("");
   (a.useEffect(() => {
-    if (!U) return;
-    we(3);
-    const t = setInterval(() => {
-      we((s) => (s > 0 ? s - 1 : 0));
-    }, 1e3);
-    return () => clearInterval(t);
+    if (U) we(0);
   }, [U]),
     a.useEffect(() => {
       // Prevent mobile browsers from zooming into checkout fields; restore on leaving checkout.
@@ -681,7 +676,7 @@ function Tt() {
     e.jsxs(xt, {
       children: [
         e.jsxs("header", {
-          className: "flex items-center gap-3 bg-[oklch(0.96_0_0)] px-4 py-4",
+          className: "sticky top-0 z-30 flex items-center gap-3 border-b border-border/70 bg-background/95 px-4 py-4 shadow-sm backdrop-blur",
           children: [
             e.jsx(mt, {
               to: "/sacola",
@@ -695,10 +690,10 @@ function Tt() {
           ],
         }),
         e.jsxs("div", {
-          className: "space-y-3 bg-[oklch(0.96_0_0)] px-3 pb-40",
+          className: "space-y-3 bg-muted/40 px-3 pb-40 pt-3",
           children: [
             e.jsxs("section", {
-              className: "rounded-2xl bg-background p-4",
+              className: "rounded-2xl border border-border/70 bg-background p-4 shadow-sm",
               children: [
                 e.jsx("h2", {
                   className: "text-base font-extrabold",
@@ -744,7 +739,7 @@ function Tt() {
               ],
             }),
             e.jsxs("section", {
-              className: "rounded-2xl bg-background p-4",
+              className: "rounded-2xl border border-border/70 bg-background p-4 shadow-sm",
               children: [
                 e.jsxs("div", {
                   className: "flex items-center justify-between",
@@ -787,7 +782,7 @@ function Tt() {
               ],
             }),
             e.jsxs("section", {
-              className: "rounded-2xl bg-background p-4",
+              className: "rounded-2xl border border-border/70 bg-background p-4 shadow-sm",
               children: [
                 e.jsx("h2", {
                   className: "text-base font-extrabold",
@@ -821,7 +816,7 @@ function Tt() {
               ],
             }),
             e.jsxs("section", {
-              className: "rounded-2xl bg-background p-4",
+              className: "rounded-2xl border border-border/70 bg-background p-4 shadow-sm",
               children: [
                 e.jsx("h2", {
                   className: "text-base font-extrabold",
@@ -886,9 +881,9 @@ function Tt() {
         }),
         e.jsx("div", {
           className:
-            "fixed inset-x-0 bottom-0 z-50 mx-auto max-w-md border-t border-border bg-background",
+            "fixed inset-x-0 bottom-0 z-50 mx-auto max-w-md border-t border-border bg-background/95 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] backdrop-blur",
           children: e.jsxs("div", {
-            className: "flex items-center justify-between gap-3 px-4 py-3",
+            className: "flex items-center justify-between gap-3 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
             children: [
               e.jsxs("div", {
                 className: "flex flex-col leading-tight",
@@ -919,7 +914,7 @@ function Tt() {
           onClick: () => S(!1),
           children: e.jsxs("div", {
             className:
-              "mx-auto max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-background p-5",
+              "mx-auto max-h-[min(90dvh,720px)] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl bg-background p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl",
             onClick: (t) => t.stopPropagation(),
             children: [
               e.jsx("div", {
@@ -1355,7 +1350,7 @@ function Tt() {
             "fixed inset-0 z-[80] flex items-end bg-black/50 sm:items-center",
           children: e.jsxs("div", {
             className:
-              "mx-auto w-full max-w-md animate-fade-in rounded-t-3xl bg-background p-6 sm:rounded-3xl",
+              "mx-auto max-h-[min(90dvh,720px)] w-full max-w-md animate-fade-in overflow-y-auto overscroll-contain rounded-t-3xl bg-background p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-6",
             children: [
               e.jsx("h2", {
                 className: "text-2xl font-extrabold leading-tight",
