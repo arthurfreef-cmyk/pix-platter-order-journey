@@ -10,7 +10,7 @@ import {
   g as le,
   j as e,
   L as mt,
-} from "./index-BrTA6lMW-checkout-v3.js";
+} from "./index-BrTA6lMW-checkout-v4.js";
 import { A as xt } from "./app-shell-DBtJhBX1.js";
 import { u as ut, c as Le, f as j } from "./cart-store-B6fldx0U.js";
 import { o as ft, C as ze } from "./orders-store-CpYlEnbP.js";

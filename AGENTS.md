@@ -11,3 +11,5 @@
 
 - The app is a verbatim mirror of the original 99Food static build: page HTML in src/mirror is served by route server handlers, bundles/images live in public/, and /api/* is proxied to the original Vercel backend, except PIX creation, Fruitfy status checks and coupon quotes, which run here against catalog prices so the browser cannot set the charged amount.
 - Mirrored checkout entries use the catalog's client dependency graph and share transient coupon state; version changed bundles and their imports together to avoid duplicate cart instances and stale payment code.
+
+- Mirrored payment polling uses /api/status with the payment proof; only allowlisted original tracking RPCs are forwarded, because imported server-function IDs are absent from this project.

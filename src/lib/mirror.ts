@@ -37,7 +37,7 @@ export function htmlResponse(pathname: string): Response {
   };
   for (const [oldName, newName] of Object.entries(checkoutGraph)) trackedHtml = trackedHtml.replaceAll(`${oldName}.js`, `${newName}.js`);
   trackedHtml = trackedHtml.replaceAll("10% OFF no pedido", "R$ 10 OFF no pedido");
-  for (const name of assetNames) trackedHtml = trackedHtml.replaceAll(`${name}.js`, `${name}-checkout-v3.js`);
+  for (const name of assetNames) trackedHtml = trackedHtml.replaceAll(`${name}.js`, `${name}-checkout-${name.startsWith("index-") ? "v4" : "v3"}.js`);
   // Apply to every entry into the funnel, before hydration or focus in an input.
   trackedHtml = trackedHtml.replace(/width=device-width, initial-scale=1/g, "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no");
   const checkoutStyles = '<style>html{touch-action:manipulation}input,textarea,select{font-size:16px!important}dialog::backdrop{background:rgba(0,0,0,.6)}dialog{max-width:calc(100vw - 32px)}</style>';
@@ -67,7 +67,15 @@ export async function proxyApi(request: Request): Promise<Response> {
   const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for");
   if (ip) headers.set("x-forwarded-for", ip);
   try {
-    const res = await fetch(ORIGIN + url.pathname + url.search, {
+    // Only the original tracking functions retain their serialized RPC contract.
+    let upstreamPath = url.pathname;
+    if (upstreamPath.startsWith("/api/legacy-server-function/")) {
+      const id = upstreamPath.split("/").pop();
+      if (!["6058cac28398dbc906430e5b8d4374baf15caf3b17edee33ae1115545519a6f3", "60b45032a423729bdb8d4f639165e9473012e131f12c5814683424572ac07672"].includes(id ?? ""))
+        return Response.json({ ok: false, error: "Função não permitida." }, { status: 404 });
+      upstreamPath = `/_serverFn/${id}`;
+    }
+    const res = await fetch(ORIGIN + upstreamPath + url.search, {
       method: request.method,
       headers,
       body: ["GET", "HEAD"].includes(request.method) ? null : await request.text(),
