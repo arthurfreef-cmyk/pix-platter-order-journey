@@ -44,8 +44,24 @@ describe("Pagamento Fruitfy", () => {
     vi.stubGlobal("fetch", fetcher);
     const res = await fruitfyApi(request(payload));
     expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ ok: true, qrCode: "pix-test", transactionId: "a382b222-32cd-4dac-8ec3-242cd7c6d357", expirationDate: "2026-12-22T12:00:00Z" });
+    expect(fetcher.mock.calls[0]?.[0]).toBe("https://api.fruitfy.io/api/pix/charge");
     const body = JSON.parse(String((fetcher.mock.calls[0]?.[1] as RequestInit).body));
     expect(body.items).toEqual([{ id: "product-test", value: 2990, quantity: 1 }]);
     expect(body.phone).toBe("5511999999999");
+  });
+  it("retorna o código copiável mesmo sem prazo e com valor em texto", async () => {
+    vi.stubEnv("FRUITFY_API_TOKEN", "test-secret"); vi.stubEnv("FRUITFY_STORE_ID", "store-test"); vi.stubEnv("FRUITFY_PRODUCT_ID", "product-test");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ success: true, data: { order_id: "a382b222-32cd-4dac-8ec3-242cd7c6d357", amount: "2990", pix: { code: "pix-test" } } })));
+    const res = await fruitfyApi(request(payload));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ ok: true, qrCode: "pix-test", expirationDate: null, amount: 2990 });
+  });
+  it("não repete a cobrança quando a processadora recusa", async () => {
+    vi.stubEnv("FRUITFY_API_TOKEN", "test-secret"); vi.stubEnv("FRUITFY_STORE_ID", "store-test"); vi.stubEnv("FRUITFY_PRODUCT_ID", "product-test");
+    const fetcher = vi.fn().mockResolvedValue(Response.json({ success: false }, { status: 400 }));
+    vi.stubGlobal("fetch", fetcher);
+    expect((await fruitfyApi(request(payload))).status).toBe(502);
+    expect(fetcher).toHaveBeenCalledTimes(1);
   });
 });

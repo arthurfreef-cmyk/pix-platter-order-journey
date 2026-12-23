@@ -9,8 +9,8 @@ const paymentSchema = quoteSchema.extend({
 });
 const statusSchema = z.object({ externalId: z.string().uuid(), paymentProof: z.string().max(300) });
 const chargeResponse = z.object({ success: z.literal(true), data: z.object({
-  order_id: z.string().uuid(), amount: z.number().int(),
-  pix: z.object({ code: z.string().min(1), expires_at: z.string() }),
+  order_id: z.string().uuid(), amount: z.union([z.number().int(), z.string().regex(/^\d+$/).transform(Number)]),
+  pix: z.object({ code: z.string().trim().min(1), expires_at: z.string().nullish() }),
 }) });
 const orderResponse = z.object({ success: z.literal(true), data: z.object({ status: z.string() }) });
 
@@ -50,20 +50,23 @@ export async function fruitfyApi(request: Request): Promise<Response> {
       if (data.amount !== quote.amount) return reply({ ok: false, error: "O valor do pedido mudou. Confira o cupom e tente novamente." }, 422);
       if (!cpfValid(data.document.number)) return reply({ ok: false, error: "Informe um CPF válido." }, 422);
       const cfg = config();
-      const res = await fetch("https://api.fruitfy.io/pix/charge", {
+      const res = await fetch("https://api.fruitfy.io/api/pix/charge", {
         method: "POST", headers: cfg.headers, signal: AbortSignal.timeout(20000),
         body: JSON.stringify({ name: data.customer.name, email: data.customer.email,
           phone: data.customer.phone.length <= 11 ? `55${data.customer.phone}` : data.customer.phone, cpf: data.document.number,
-          amount: quote.amount,
           items: [{ id: cfg.product, value: quote.amount, quantity: 1 }],
         }),
       });
       if (!res.ok) return reply({ ok: false, error: "A Fruitfy não conseguiu gerar o PIX. Confira os dados e tente novamente." }, 502);
-      const result = chargeResponse.parse(await res.json()).data;
+      // A successful charge must not be mistaken for invalid buyer input.
+      // The expiration is optional: the copyable code remains usable without it.
+      const parsed = chargeResponse.safeParse(await res.json());
+      if (!parsed.success) return reply({ ok: false, error: "A Fruitfy não retornou um código PIX válido. Confira a cobrança antes de tentar novamente." }, 502);
+      const result = parsed.data.data;
       if (result.amount !== quote.amount) return reply({ ok: false, error: "O pagamento retornou um valor diferente do pedido. Não efetue o pagamento." }, 502);
       const expires = String(Date.now() + 48 * 60 * 60 * 1000);
       return reply({ ok: true, gateway: "fruitfy", transactionId: result.order_id,
-        qrCode: result.pix.code, expirationDate: result.pix.expires_at,
+        qrCode: result.pix.code, expirationDate: result.pix.expires_at ?? null,
         paymentProof: `${expires}.${signature(result.order_id, expires, cfg.token)}`,
         amount: quote.amount, discount: quote.discount,
       });

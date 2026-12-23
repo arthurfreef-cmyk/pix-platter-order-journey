@@ -4,6 +4,7 @@ import qrcode from "./vendor/qrcode.mjs";
 export function pixQrDataUrl(pixCode) {
   if (typeof pixCode !== "string" || !pixCode.trim()) return null;
 
+  try {
   const qr = qrcode(0, "M");
   qr.addData(pixCode, "Byte");
   qr.make();
@@ -12,4 +13,8 @@ export function pixQrDataUrl(pixCode) {
   // margin is required so payment apps can detect the edge of the symbol.
   const svg = qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  } catch {
+    // An image failure must never prevent displaying the copyable payment code.
+    return null;
+  }
 }
