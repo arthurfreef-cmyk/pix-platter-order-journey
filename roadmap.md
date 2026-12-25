@@ -10,3 +10,5 @@
 - [x] Conectar a Invictus Pay e verificar a autenticação sem criar cobrança.
 - [x] Trocar novas cobranças PIX para Invictus Pay preservando cupom e consultas de PIX antigos.
 - [ ] Validar QR, cópia e consulta Invictus no checkout com pagamento simulado.
+
+- [ ] Configurar divisão PIX: aguarda Account UUID destinatário, regra de repasse e verificação de habilitação da conta.
