@@ -55,9 +55,21 @@ const ORIGIN = "https://99food-sigma.vercel.app";
 /** Forwards checkout API calls (PIX, status, Meta events) to the original backend. */
 export async function proxyApi(request: Request): Promise<Response> {
   const url = new URL(request.url);
-  if (["/api/cupom", "/api/criar-pix"].includes(url.pathname) || (url.pathname === "/api/status" && request.method === "POST" && (await request.clone().text()).includes('"fruitfy"'))) {
-    const { fruitfyApi } = await import("./fruitfy.server");
-    return fruitfyApi(request);
+  if (["/api/cupom", "/api/criar-pix", "/api/status"].includes(url.pathname)) {
+    // Existing Fruitfy payments remain queryable; new charges use Invictus only.
+    if (url.pathname === "/api/status" && request.method === "POST") {
+      try {
+        const body: unknown = await request.clone().json();
+        if (body && typeof body === "object" && "gateway" in body && body.gateway === "fruitfy") {
+          const { fruitfyApi } = await import("./fruitfy.server");
+          return fruitfyApi(request);
+        }
+      } catch {
+        return Response.json({ ok: false, error: "Dados do pedido inválidos." }, { status: 422 });
+      }
+    }
+    const { invictusApi } = await import("./invictus.server");
+    return invictusApi(request);
   }
   const headers = new Headers();
   const ct = request.headers.get("content-type");

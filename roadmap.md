@@ -6,3 +6,7 @@
 - [ ] Corrigir retorno do PIX para mostrar QR e copia e cola na página.
 - [ ] Abrir quem receberá o pedido imediatamente após salvar endereço válido.
 - [ ] Conferir exibição, cópia e etapas no navegador e nos testes.
+
+- [x] Conectar a Invictus Pay e verificar a autenticação sem criar cobrança.
+- [x] Trocar novas cobranças PIX para Invictus Pay preservando cupom e consultas de PIX antigos.
+- [ ] Validar QR, cópia e consulta Invictus no checkout com pagamento simulado.

@@ -1,6 +1,6 @@
 // Use the local authenticated status endpoint, never an imported server-function ID.
 export async function paymentStatus({ data }) {
-  if (!data || !data.id || (data.gateway === 'fruitfy' && !data.paymentProof)) {
+  if (!data || !data.id || (['fruitfy', 'invictus'].includes(data.gateway) && !data.paymentProof)) {
     return { ok: false, error: 'Consulta de pagamento não autorizada.' };
   }
   const response = await fetch('/api/status', {

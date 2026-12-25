@@ -18,4 +18,15 @@ describe("Consulta automática de PIX", () => {
     await expect(paymentStatus({ data: { id: "order", gateway: "fruitfy" } })).resolves.toMatchObject({ ok: false });
     expect(fetcher).not.toHaveBeenCalled();
   });
+  it("consulta um PIX Invictus com ULID e autorização", async () => {
+    const fetcher = vi.fn().mockResolvedValue(Response.json({ ok: true, status: "approved" }));
+    vi.stubGlobal("fetch", fetcher);
+    await expect(paymentStatus({ data: { id: "01M6CBV1J097RHCZFJ0VWZH3TD", gateway: "invictus", paymentProof: "proof" } })).resolves.toEqual({ ok: true, status: "approved" });
+    expect(JSON.parse(fetcher.mock.calls[0]?.[1].body)).toMatchObject({ externalId: "01M6CBV1J097RHCZFJ0VWZH3TD", gateway: "invictus", paymentProof: "proof" });
+  });
+  it("não consulta um PIX Invictus sem autorização", async () => {
+    const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher);
+    await expect(paymentStatus({ data: { id: "01M6CBV1J097RHCZFJ0VWZH3TD", gateway: "invictus" } })).resolves.toMatchObject({ ok: false });
+    expect(fetcher).not.toHaveBeenCalled();
+  });
 });
