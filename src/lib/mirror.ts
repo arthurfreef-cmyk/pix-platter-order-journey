@@ -38,6 +38,8 @@ export function htmlResponse(pathname: string): Response {
   for (const [oldName, newName] of Object.entries(checkoutGraph)) trackedHtml = trackedHtml.replaceAll(`${oldName}.js`, `${newName}.js`);
   trackedHtml = trackedHtml.replaceAll("10% OFF no pedido", "R$ 10 OFF no pedido");
   for (const name of assetNames) trackedHtml = trackedHtml.replaceAll(`${name}.js`, `${name}-checkout-${name.startsWith("index-") ? "v5" : name.startsWith("finalizar-") ? "v4" : "v3"}.js`);
+  // Force browsers/CDNs to fetch the checkout bundle containing the updated payment CTA.
+  trackedHtml = trackedHtml.replaceAll("finalizar-Dj4xbdak-checkout-v4.js", "finalizar-Dj4xbdak-checkout-v4.js?v=20261226-finalizar-pagamento");
   // Apply to every entry into the funnel, before hydration or focus in an input.
   trackedHtml = trackedHtml.replace(/width=device-width, initial-scale=1/g, "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no");
   const checkoutStyles = '<style>html{touch-action:manipulation}input,textarea,select{font-size:16px!important}dialog::backdrop{background:rgba(0,0,0,.6)}dialog{max-width:calc(100vw - 32px)}</style>';
