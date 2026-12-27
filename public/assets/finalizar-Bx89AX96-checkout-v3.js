@@ -1170,7 +1170,7 @@ function Tt() {
         U &&
         e.jsx("div", {
           className:
-            "fixed inset-0 z-[80] flex items-end bg-black/50 sm:items-center",
+            "fixed inset-0 z-[80] flex items-end justify-center bg-black/70 px-0 backdrop-blur-sm sm:items-center sm:px-4",
           children: e.jsxs("div", {
             className:
               "mx-auto max-h-[95vh] w-full max-w-md animate-fade-in overflow-y-auto rounded-t-3xl bg-background p-6 sm:rounded-3xl",
@@ -1328,10 +1328,10 @@ function Tt() {
                     className:
                       "w-full rounded-2xl bg-primary py-4 text-base font-extrabold text-secondary transition-opacity disabled:opacity-60",
                     children: R
-                      ? "Gerando Pix..."
+                      ? "Preparando pagamento..."
                       : W > 0
-                        ? `Gerar Pix (${W}s)`
-                        : "Gerar Pix",
+                        ? `Finalizar pagamento (${W}s)`
+                        : "Finalizar pagamento",
                   }),
                   e.jsx("button", {
                     onClick: () => Y(!1),
@@ -1347,7 +1347,7 @@ function Tt() {
         Ye &&
         e.jsx("div", {
           className:
-            "fixed inset-0 z-[80] flex items-end bg-black/50 sm:items-center",
+            "fixed inset-0 z-[80] flex items-end justify-center bg-black/70 px-0 backdrop-blur-sm sm:items-center sm:px-4",
           children: e.jsxs("div", {
             className:
               "mx-auto max-h-[min(90dvh,720px)] w-full max-w-md animate-fade-in overflow-y-auto overscroll-contain rounded-t-3xl bg-background p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-6",
@@ -1495,24 +1495,34 @@ function Tt() {
         P &&
         e.jsx("div", {
           className:
-            "fixed inset-0 z-[80] flex items-end bg-black/50 sm:items-center",
+            "fixed inset-0 z-[80] flex items-end justify-center bg-black/70 px-0 backdrop-blur-sm sm:items-center sm:px-4",
           children: e.jsxs("div", {
             className:
-              "mx-auto flex max-h-[min(92dvh,760px)] w-full max-w-md animate-fade-in flex-col overflow-y-auto overscroll-contain rounded-t-3xl bg-background p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-6",
+              "mx-auto flex max-h-[min(92dvh,760px)] w-full max-w-md animate-fade-in flex-col overflow-y-auto overscroll-contain rounded-t-[2rem] border border-border/70 bg-background p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-7",
             children: [
               e.jsx("button", {
                 onClick: () => $(!1),
                 "aria-label": "Fechar",
                 className:
-                  "self-start rounded-full p-1 text-foreground/70 hover:bg-accent",
+                  "self-end rounded-full bg-muted p-2 text-foreground/70 transition-colors hover:bg-accent",
                 children: e.jsx(vt, { className: "h-6 w-6" }),
               }),
-              e.jsx("div", {
-                className: "mb-4 w-full text-center",
-                children: e.jsx("h2", {
-                  className: "text-xl font-extrabold tracking-tight",
-                  children: "Finalize seu pagamento",
-                }),
+              e.jsxs("div", {
+                className: "mb-5 w-full text-center",
+                children: [
+                  e.jsx("span", {
+                    className: "mb-2 inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-[11px] font-extrabold tracking-widest text-primary",
+                    children: "PAGAMENTO VIA PIX",
+                  }),
+                  e.jsx("h2", {
+                    className: "text-2xl font-extrabold tracking-tight",
+                    children: "Finalize seu pagamento",
+                  }),
+                  e.jsx("p", {
+                    className: "mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground",
+                    children: "Escaneie o QR Code com o app do seu banco ou copie o código Pix para concluir seu pedido.",
+                  }),
+                ],
               }),
               e.jsxs("div", {
                 className: "mt-1 flex flex-col items-center text-center",
@@ -1533,7 +1543,7 @@ function Tt() {
                         }),
                       e.jsx("div", {
                         className:
-                          "flex h-56 w-56 max-w-[min(64vw,14rem)] items-center justify-center rounded-3xl border border-border bg-white p-3 shadow-sm",
+                          "flex h-60 w-60 max-w-[min(72vw,15rem)] items-center justify-center rounded-[1.75rem] border-4 border-white bg-white p-3 shadow-xl ring-1 ring-border",
                         children: De
                           ? e.jsx("img", {
                             src: De,
@@ -1573,7 +1583,7 @@ function Tt() {
               }),
               T &&
               e.jsxs("div", {
-                className: "mt-6 rounded-2xl bg-muted p-4",
+                className: "mt-6 rounded-2xl border border-border bg-muted/70 p-4 text-left",
                 children: [
                   e.jsx("h4", {
                     className: "text-base font-extrabold",
@@ -1634,7 +1644,7 @@ function Tt() {
                   ? e.jsx("button", {
                     onClick: Ie,
                     className:
-                      "w-full rounded-2xl bg-primary py-4 text-base font-extrabold text-secondary active:scale-[0.99] transition-transform",
+                      "w-full rounded-2xl bg-primary py-4 text-base font-extrabold text-secondary shadow-lg shadow-primary/20 transition-transform active:scale-[0.99]",
                     children: ye ? "Código Pix copiado!" : "Copiar código Pix",
                   })
                   : e.jsx("button", {
