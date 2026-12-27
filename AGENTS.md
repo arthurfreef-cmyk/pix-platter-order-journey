@@ -13,4 +13,4 @@
 - Mirrored checkout entries use the catalog's client dependency graph and share transient coupon state; version changed bundles and their imports together to avoid duplicate cart instances and stale payment code.
 
 - Mirrored payment polling uses /api/status with the payment proof; only allowlisted original tracking RPCs are forwarded, because imported server-function IDs are absent from this project.
-- New PIX charges use Invictus Pay via the linked connector gateway with signed ULID status proofs; retain Fruitfy only for existing payment status checks so switching providers does not orphan pending payments.
+- New PIX charges use Mangofy with server-only API Key and Store Code and signed status proofs; retain Invictus and Fruitfy for existing payment status checks so switching providers does not orphan pending payments.

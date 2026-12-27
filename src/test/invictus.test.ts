@@ -17,7 +17,7 @@ afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 describe("PIX Invictus Pay", () => {
   it("envia o total de R$ 29,90 com R$ 10 de cupom e devolve o copia e cola", async () => {
     const fetcher = vi.fn().mockResolvedValue(charge()); vi.stubGlobal("fetch", fetcher);
-    const res = await proxyApi(request("criar-pix", payload));
+    const res = await invictusApi(request("criar-pix", payload));
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ ok: true, gateway: "invictus", transactionId: id, qrCode: "pix-test", amount: 2990, discount: 1000 });
     expect(fetcher.mock.calls[0]?.[0]).toBe("https://connector-gateway.lovable.dev/udc_invictus_pay/transactions");

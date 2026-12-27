@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
+import { Route as ApiPublicMangofyRouteImport } from './routes/api/public/mangofy'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const ApiSplatRoute = ApiSplatRouteImport.update({
   path: '/api/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMangofyRoute = ApiPublicMangofyRouteImport.update({
+  id: '/api/public/mangofy',
+  path: '/api/public/mangofy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/api/$': typeof ApiSplatRoute
+  '/api/public/mangofy': typeof ApiPublicMangofyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/api/$': typeof ApiSplatRoute
+  '/api/public/mangofy': typeof ApiPublicMangofyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/api/$': typeof ApiSplatRoute
+  '/api/public/mangofy': typeof ApiPublicMangofyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$' | '/api/$'
+  fullPaths: '/' | '/$' | '/api/$' | '/api/public/mangofy'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$' | '/api/$'
-  id: '__root__' | '/' | '/$' | '/api/$'
+  to: '/' | '/$' | '/api/$' | '/api/public/mangofy'
+  id: '__root__' | '/' | '/$' | '/api/$' | '/api/public/mangofy'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   ApiSplatRoute: typeof ApiSplatRoute
+  ApiPublicMangofyRoute: typeof ApiPublicMangofyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/mangofy': {
+      id: '/api/public/mangofy'
+      path: '/api/public/mangofy'
+      fullPath: '/api/public/mangofy'
+      preLoaderRoute: typeof ApiPublicMangofyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   ApiSplatRoute: ApiSplatRoute,
+  ApiPublicMangofyRoute: ApiPublicMangofyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

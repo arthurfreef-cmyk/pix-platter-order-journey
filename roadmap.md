@@ -12,3 +12,6 @@
 - [ ] Validar QR, cópia e consulta Invictus no checkout com pagamento simulado.
 
 - [ ] Configurar divisão PIX: aguarda Account UUID destinatário, regra de repasse e verificação de habilitação da conta.
+
+- [x] Ligar novas cobranças à Mangofy preservando cupom e consultas de pagamentos antigos.
+- [ ] Validar geração real e exibição do PIX Mangofy.
