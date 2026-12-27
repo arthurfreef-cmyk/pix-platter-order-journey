@@ -1347,7 +1347,7 @@ function Tt() {
         Ye &&
         e.jsx("div", {
           className:
-            "fixed inset-0 z-[80] flex items-end bg-black/50 sm:items-center",
+            "fixed inset-0 z-[80] flex items-end justify-center bg-black/70 px-0 backdrop-blur-sm sm:items-center sm:px-4",
           children: e.jsxs("div", {
             className:
               "mx-auto max-h-[min(90dvh,720px)] w-full max-w-md animate-fade-in overflow-y-auto overscroll-contain rounded-t-3xl bg-background p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-6",
@@ -1495,23 +1495,27 @@ function Tt() {
         P &&
         e.jsx("div", {
           className:
-            "fixed inset-0 z-[80] flex items-end bg-black/50 sm:items-center",
+            "fixed inset-0 z-[80] flex items-end justify-center bg-black/70 px-0 backdrop-blur-sm sm:items-center sm:px-4",
           children: e.jsxs("div", {
             className:
-              "mx-auto flex max-h-[min(92dvh,760px)] w-full max-w-md animate-fade-in flex-col overflow-y-auto overscroll-contain rounded-t-3xl border border-border/70 bg-background p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-6",
+              "mx-auto flex max-h-[min(92dvh,760px)] w-full max-w-md animate-fade-in flex-col overflow-y-auto overscroll-contain rounded-t-[2rem] border border-border/70 bg-background p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-7",
             children: [
               e.jsx("button", {
                 onClick: () => $(!1),
                 "aria-label": "Fechar",
                 className:
-                  "self-start rounded-full p-1 text-foreground/70 hover:bg-accent",
+                  "self-end rounded-full bg-muted p-2 text-foreground/70 transition-colors hover:bg-accent",
                 children: e.jsx(vt, { className: "h-6 w-6" }),
               }),
               e.jsxs("div", {
                 className: "mb-5 w-full text-center",
                 children: [
+                  e.jsx("span", {
+                    className: "mb-2 inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-[11px] font-extrabold tracking-widest text-primary",
+                    children: "PAGAMENTO VIA PIX",
+                  }),
                   e.jsx("h2", {
-                    className: "text-xl font-extrabold tracking-tight",
+                    className: "text-2xl font-extrabold tracking-tight",
                     children: "Finalize seu pagamento",
                   }),
                   e.jsx("p", {
