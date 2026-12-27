@@ -76,7 +76,7 @@ export async function mangofyApi(request: Request): Promise<Response> {
               ? request.headers.get("cf-connecting-ip") : "127.0.0.1",
             phone: data.customer.phone.length <= 11 ? `55${data.customer.phone}` : data.customer.phone },
           items: [{ code: externalCode, name: "Pedido de alimentos", quantity: 1, price: quote.amount }],
-          pix: { expires_in_days: 1 },
+          pix: { expires_in_days: 10 / 1440 },
         }),
       });
       if (!res.ok) {
